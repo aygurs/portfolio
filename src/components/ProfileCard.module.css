@@ -1,0 +1,51 @@
+.card {
+  position: sticky;
+  top: calc(var(--header-height) + 16px);
+  flex: 0 0 288px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--navy-light);
+  width: 288px;
+  min-width: 0;
+  max-width: 100%;
+}
+.portrait {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 8px;
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 4px 4px;
+}
+.info h2 {
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+.info p {
+  color: var(--muted);
+  font-size: 14px;
+}
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 14px;
+}
+.contact {
+  margin-top: 8px;
+}
+@media (max-width: 768px), (max-height: 660px) {
+  .card {
+    position: static;
+    flex: auto;
+    width: min(100%, 320px);
+  }
+}

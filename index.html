@@ -1,392 +1,57 @@
-<!DOCTYPE html>
-<html lang="en">
-    <head>
-        <!--Metadata-->
-        <title>AyDev | Home</title>
-        <link rel="icon" type="image/x-icon" href="media/images/favlogo.png">
-        <meta charset='UTF-8'>
-        <meta name='author' content='Aydin Gursoy'>
-        <meta name='viewport' content='width=device-width, initial-scale=1.0'>
-        <link rel="stylesheet" href="stylesheets/main.css">
-        <link rel="stylesheet" href="stylesheets/nav-footer.css">
-    </head>
-    <body>
-        <!--Navigation Bar-->
-        <header>
-            <nav id="nav">
-                <!--Logo-->
-                <a id="logo-container" href="index.html"><img src="media/images/logo-white.png" id="logo" alt="AyDev Logo" width="120"></a>
-                <!--Whole Nav Button container-->
-                <div id="nav-button-main-container">
-                    <!--Main Navigation Buttons-->
-                    <div id="nav-buttons-container">
-                        <ul>
-                            <li><a href="index.html">
-                                <span class="lang en">Home</span>
-                                <span class="lang fr hidden">Accueil</span>
-                                <span class="lang es hidden">Inicio</span>
-                            </a></li>
-                            <li><a href="#main-about-container">
-                                <span class="lang en">About</span>
-                                <span class="lang fr hidden">À propos</span>
-                                <span class="lang es hidden">Acerca de</span>
-                            </a></li>
-                            <li><a href="#main-portfolio-container">
-                                <span class="lang en">Portfolio</span>
-                                <span class="lang fr hidden">Portefeuille</span>
-                                <span class="lang es hidden">Portafolios</span>
-                            </a></li>
-                            <li><a href="#main-contact-container">
-                                <span class="lang en">Contact</span>
-                                <span class="lang fr hidden">Contact</span>
-                                <span class="lang es hidden">Contacto</span>
-                            </a></li>
-                        </ul>
-                    </div>
-                    <!--Hamburger menu on smaller devices-->
-                    <div id="hamburger-buttons-container">
-                        <button id="nav-hamburger-menu">☰</button>
-                        <ul id="hamburger-list">
-                            <li><a href="index.html">
-                                <span class="lang en">Home</span>
-                                <span class="lang fr hidden">Accueil</span>
-                                <span class="lang es hidden">Inicio</span>
-                            </a></li>
-                            <li><a href="#main-about-container">
-                                <span class="lang en">About</span>
-                                <span class="lang fr hidden">À propos</span>
-                                <span class="lang es hidden">Acerca de</span>
-                            </a></li>
-                            <li><a href="#main-portfolio-container">
-                                <span class="lang en">Portfolio</span>
-                                <span class="lang fr hidden">Portefeuille</span>
-                                <span class="lang es hidden">Portafolios</span>
-                            </a></li>
-                            <li><a href="#main-contact-container">
-                                <span class="lang en">Contact</span>
-                                <span class="lang fr hidden">Contact</span>
-                                <span class="lang es hidden">Contacto</span>
-                            </a></li>
-                        </ul>
-                    </div>
-                    <!--Accessibility Nav menu-->
-                    <div id="nav-access-button-container">
-                        <button id="access-button"><img src="media/images/accessibility-logo.png" id="nav-access-img" alt="Accessibility Button" width="30"></button>
-                        <div id="nav-access-menu">
-                            <button class="access-button"><img src="media/images/text-increase-icon-white.png" id="font-increase-button" class="nav-access-menu-img" alt="Increase Text Size" width="30"></button>
-                            <!-- <button class="access-button"><img src="media/images/sun-icon-white.png" id="mode-button" class="nav-access-menu-img" alt="Light Mode" width="30"></button> -->
-                            <button class="access-button en"><img src="media/images/en-icon-white.png" id="english-lang-button" class="nav-access-menu-img" alt="English Language" width="30"></button>
-                            <button class="access-button fr"><img src="media/images/fr-icon-white.png" id="french-lang-button" class="nav-access-menu-img" alt="French Language" width="30"></button>
-                            <button class="access-button es"><img src="media/images/es-icon-white.png" id="spanish-lang-button" class="nav-access-menu-img" alt="Spanish Language" width="30"></button>
-                        </div>
-                    </div>
-                </div>
-            </nav>
-        </header>
-        <!--Home Page Start-->
-        <!--All text items will contain 3 languages: English, French and Spanish-->
-        <!--English will be default, French and Spanish will be hidden until chosen otherwise-->
-        <main>
-            <div id="hero-wrapper-container">
-                <div id="hero-main-container">
-                    <!--Hero Text Section-->
-                    <section id="hero-text-buttons-section">
-                        <!--Welcome text-->
-                        <div id="hero-text-container">
-                            <h2 class="lang en">Hello, my name is</h2>
-                            <h2 class="lang fr hidden">Bonjour, je m'appelle</h2>
-                            <h2 class="lang es hidden">Hola, mi nombre es</h2>
-                            <h1>Aydin Gursoy</h1>
-                            <!--[2] type.js span, used class from source-->
-                            <h2 class="lang en">I'm a <span class="auto-type-en"></span></h2>
-                            <h2 class="lang fr hidden">Je suis un <span class="auto-type-fr"></span></h2>
-                            <h2 class="lang es hidden">Soy un <span class="auto-type-es"></span></h2>
-                        </div>
-                        <!--Portfolio and contact buttons-->
-                        <div id="hero-buttons-container">
-                            <button id="hero-button-portfolio" onclick="location.href = '#main-portfolio-container'">
-                                <span class="lang en">Portfolio</span>
-                                <span class="lang fr hidden">Portefeuille</span>
-                                <span class="lang es hidden">Portafolio</span>
-                            </button>
-                            <a href="#main-contact-container" id="hero-button-contact">
-                                <span class="lang en">Contact Me</span>
-                                <span class="lang fr hidden">Contactez-moi</span>
-                                <span class="lang es hidden">Contactame</span>
-                            </a>
-                        </div>
-                    </section>
-                    <!--Hero Image Section-->
-                    <div id="hero-img-container">
-                        <figure id="hero-img-figure">
-                            <div id="hero-img-decoration"></div>
-                            <img src="media/images/portrait2.jpg" id="hero-img" alt="Aydin Gursoy">
-                        </figure>
-                        <!--Language logos on portrait-->
-                        <div id="hero-img-logos">
-                            <img src="media/images/html-logo.png" alt="HTML Logo" id="html-img" width="90">
-                            <img src="media/images/css-logo.png" alt="CSS Logo" id="css-img" width="90">
-                            <img src="media/images/js-logo.png" alt="Javascript Logo" id="js-img" width="90">
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!--About Section-->
-            <div id="main-about-container">
-                <section id="about-text-container" data-aos="fade-up">
-                    <h2 class="section-title lang en">About me</h2>
-                    <h2 class="section-title lang fr hidden">À propos de moi</h2>
-                    <h2 class="section-title lang es hidden">Acerca de mí</h2>
-                    <p class="lang en">
-                        <b>Hey! I’m Aydin - thanks for taking the time to check out my portfolio!</b>
-                        <br><br>
-                        I’m currently a second-year Computer Science student at the University of London and working as a Software Engineer at Zebra Technologies on an industrial placement.
-                        <br><br>
-                        I <i>really</i> love building meaningful projects that people genuinely enjoy using. From design system components to fully fledged platforms, I’ve worked on small and large-scale projects. My passion lies in writing code that helps people - whether that’s making everyday tasks easier or improving accessibility for components or projects. I’m always excited to learn new things and enjoy stepping outside of my comfort zone!
-                        <br><br>
-                        I’ve had the chance to work with a bunch of different technologies across all kinds of projects. I’ve built reusable components with <i>TypeScript, Lit, and Flutter</i>, helped maintain and grow a large business platform using <i>React</i>, and even got involved with unit testing. I'm also used to working within Agile teams, taking part in sprints and scrums to keep projects on track.
-                        <br><br>
-                        Outside of coding, I've attended events, conferences, and meetups related to software development and technology I'm interested in. I’ve also contributed to Zebra Technologies’ design blog, sharing a bit about what it’s like working in industry. You can check that out here if you're curious!: <a id="blog-link" href="https://design.zebra.com/blog/">Zeta Design Blog</a>
-                    </p>
-                    <p class="lang fr hidden">
-                        <b>Salut ! Je suis Aydin - merci de prendre le temps de consulter mon portfolio !</b>
-                        <br><br>
-                        Je suis actuellement étudiant en deuxième année d'informatique à l'Université de Londres et je travaille comme ingénieur logiciel chez Zebra Technologies dans le cadre d'un stage industriel.
-                        <br><br>
-                        J'adore <i>vraiment</i> créer des projets significatifs que les gens apprécient réellement. Des composants de systèmes de conception aux plateformes complètes, j'ai travaillé sur des projets de petite et grande envergure. Ma passion réside dans l'écriture de code qui aide les gens, que ce soit pour faciliter les tâches quotidiennes ou améliorer l'accessibilité des composants ou des projets. Je suis toujours enthousiaste à l'idée d'apprendre de nouvelles choses et j'aime sortir de ma zone de confort !
-                        <br><br>
-                        J'ai eu la chance de travailler avec de nombreuses technologies sur toutes sortes de projets. J'ai construit des composants réutilisables avec <i>TypeScript, Lit et Flutter</i>, aidé à maintenir et développer une grande plateforme commerciale en utilisant <i>React</i>, et même participé aux tests unitaires. J'ai aussi l'habitude de travailler dans des équipes Agile, en participant à des sprints et des scrums pour garder les projets sur la bonne voie.
-                        <br><br>
-                        En dehors du codage, j'ai assisté à des événements, conférences et meetups liés au développement logiciel et aux technologies qui m'intéressent. J'ai également contribué au blog de design de Zebra Technologies, partageant un peu ce que c'est que de travailler dans l'industrie. Vous pouvez le consulter ici si vous êtes curieux!: <a id="blog-link" href="https://design.zebra.com/blog/">Zeta Design Blog</a>
-                    </p>
-                    <p class="lang es hidden">
-                        <b>¡Hola! Soy Aydin - ¡gracias por tomarte el tiempo de revisar mi portafolio!</b>
-                        <br><br>
-                        Actualmente soy estudiante de segundo año de Ciencias de la Computación en la Universidad de Londres y trabajo como ingeniero de software en Zebra Technologies como parte de una práctica industrial.
-                        <br><br>
-                        Me <i>encanta</i> crear proyectos significativos que la gente realmente disfrute. Desde componentes de sistemas de diseño hasta plataformas completas, he trabajado en proyectos tanto pequeños como grandes. Mi pasión es escribir código que ayude a las personas, ya sea facilitando las tareas diarias o mejorando la accesibilidad de componentes o proyectos. ¡Siempre estoy emocionado de aprender cosas nuevas y disfruto salir de mi zona de confort!
-                        <br><br>
-                        He tenido la oportunidad de trabajar con muchas tecnologías en todo tipo de proyectos. He construido componentes reutilizables con <i>TypeScript, Lit y Flutter</i>, ayudado a mantener y hacer crecer una gran plataforma empresarial utilizando <i>React</i>, y también me he involucrado en pruebas unitarias. También estoy acostumbrado a trabajar en equipos ágiles, participando en sprints y scrums para mantener los proyectos en marcha.
-                        <br><br>
-                        Fuera del mundo de la programación, también he asistido a eventos, conferencias y meetups relacionados con el desarrollo de software y la tecnología que me interesa. También he contribuido al blog de diseño de Zebra Technologies, compartiendo un poco sobre cómo es trabajar en la industria. ¡Puedes consultarlo aquí si tienes curiosidad!: <a id="blog-link" href="https://design.zebra.com/blog/">Zeta Design Blog</a>
-                    </p>
-                </section>
-                <!--Swiper.js images-->
-                <!--[3] Copied divs from source demo and altered to how many I want-->
-                <div class="swiper1 mySwiper1" id="swiperid1" data-aos="fade-up" data-aos-offset="-50">
-                    <div class="swiper-wrapper">
-                        <div class="swiper-slide"></div>
-                        <div class="swiper-slide"></div>
-                        <div class="swiper-slide"></div>
-                        <div class="swiper-slide"></div>
-                        <div class="swiper-slide"></div>
-                        <div class="swiper-slide"></div>
-                        <div class="swiper-slide"></div>
-                    </div>
-                    <p id="swiper-text" class="lang en">Drag me! :)</p>
-                    <p id="swiper-text" class="lang fr hidden">Faites-moi glisser ! :)</p>
-                    <p id="swiper-text" class="lang es hidden">Arrástrame! :)</p>
-                </div>
-            </div>
-            <!--Portfolio Section-->
-            <section id="main-portfolio-container">
-                <!--Scrolling marquee [4]-->
-                <div id="languages-logo-container" class='marquee' data-aos="fade-left">
-                    <img src="media/images/html-logo.png" class="languages-img" alt="HTML Logo" width="70">
-                    <img src="media/images/css-logo.png" class="languages-img" alt="CSS Logo" width="70">
-                    <img src="media/images/js-logo.png" class="languages-img" alt="Javascript Logo" width="70">
-                    <img src="media/images/python-logo.png" class="languages-img" alt="Python Logo" width="80">
-                    <img src="media/images/flutter-logo.png" class="languages-img" alt="Flutter Logo" width="70">
-                    <img src="media/images/typescript-logo.png" class="languages-img" alt="Typescript Logo" width="70">
-                    <img src="media/images/lit-logo.png" class="languages-img" alt="Lit Logo" width="70">
-                    <img src="media/images/react-logo.png" class="languages-img" alt="React Logo" width="80">
-                    <!--Duplicated images to loop-->
-                    <img src="media/images/html-logo.png" class="languages-img" alt="HTML Logo" width="70">
-                    <img src="media/images/css-logo.png" class="languages-img" alt="CSS Logo" width="70">
-                    <img src="media/images/js-logo.png" class="languages-img" alt="Javascript Logo" width="70">
-                    <img src="media/images/python-logo.png" class="languages-img" alt="Python Logo" width="80">
-                    <img src="media/images/flutter-logo.png" class="languages-img" alt="Flutter Logo" width="70">
-                    <img src="media/images/typescript-logo.png" class="languages-img" alt="Typescript Logo" width="70">
-                    <img src="media/images/lit-logo.png" class="languages-img" alt="Lit Logo" width="70">
-                    <img src="media/images/react-logo.png" class="languages-img" alt="React Logo" width="80">
-                </div>
-                <div id="feature-project-container" data-aos="fade-up" data-aos-offset="-80">
-                    <h2 class="section-title lang en">Portfolio</h2>
-                    <h2 class="section-title lang fr hidden">Portfolio m</h2>
-                    <h2 class="section-title lang es hidden">Portafolio</h2>
-                    <div id="feature-project-card-outer"> <!--This is for the animated border-->
-                        <div id="feature-project-card">
-                            <!--Feature project images-->
-                            <!--[3] Copied div layout from source demo-->
-                            <div class="swiper2 mySwiper2">
-                                <div class="swiper-wrapper">
-                                  <div class="swiper-slide two"></div>
-                                  <div class="swiper-slide two"></div>
-                                  <div class="swiper-slide two"></div>
-                                </div>
-                                <div class="swiper-button-next"></div>
-                                <div class="swiper-button-prev"></div>
-                                <div class="swiper-pagination2"></div>
-                            </div>
-                            <!--Feature project title and description-->
-                            <div id="feature-project-description">
-                                <!--Title-->
-                                <a href="https://aygurs.github.io/js-string-methods/">
-                                    <h2 class="project-title feature lang en">JS Nuggets</h2>
-                                    <h2 class="project-title feature lang fr hidden">JS Nuggets</h2>
-                                    <h2 class="project-title feature lang es hidden">JS Nuggets</h2>
-                                </a>
-                                <!--Description-->
-                                <p class="project-description lang en">This project aims to teach junior developers about array and string methods you can use in JavaScript.</p>
-                                <p class="project-description lang en">Users aim is to find errors in the methods with the arguments they use for each method.</p>
-                                <p class="project-description lang fr hidden">Ce projet vise à enseigner aux développeurs juniors les méthodes de tableaux et de chaînes que vous pouvez utiliser en JavaScript.</p>
-                                <p class="project-description lang fr hidden">Le but des utilisateurs est de trouver les erreurs dans les méthodes avec les arguments qu'ils utilisent pour chaque méthode.</p>
-                                <p class="project-description lang es hidden">Este proyecto tiene como objetivo enseñar a los desarrolladores junior sobre los métodos de matrices y cadenas que pueden utilizar en JavaScript.</p>
-                                <p class="project-description lang es hidden">El objetivo de los usuarios es encontrar errores en los métodos con los argumentos que utilizan para cada método.</p>
-                            </div>
-                        </div>
-                    </div>
-            </section>
-            <!--Other Projects Section-->
-            <section id="projects-section" data-aos="fade-up" data-aos-offset="-120">
-                    <!--Other Project Cards-->
-                    <!--Calculator project card-->
-                    <div class="project-outer-card"> <!--This is for the animated border-->
-                        <div class="project-card">
-                            <!--Project image-->
-                            <img src="media/images/project2.png" class="project-img" alt="Calculator Project" width="500">
-                            <!--Project title-->
-                            <a href="https://aygurs.github.io/calculator/">
-                                <h3 class="project-title general lang en">Calculator</h3>
-                                <h3 class="project-title general lang fr hidden">Calculatrice</h3>
-                                <h3 class="project-title general lang es hidden">Calculadora</h3>
-                            </a>
-                            <!--Project description-->
-                            <p class="project-description lang en">A working calculator made using JavaScript</p>
-                            <p class="project-description lang fr hidden">Une calculatrice fonctionnelle réalisée en JavaScript</p>
-                            <p class="project-description lang es hidden">Una calculadora funcional hecha con JavaScript</p>
-                        </div>
-                    </div>
-                    <!--Etch-a-sketch project card-->
-                    <div class="project-outer-card"> <!--This is for the animated border-->
-                        <div class="project-card">
-                            <!--Project image-->
-                            <img src="media/images/project3.png" class="project-img" alt="Etch-a-sketch Project" width="500">
-                            <!--Project title-->
-                            <a href="https://aygurs.github.io/etch-a-sketch/">
-                                <h3 class="project-title general lang en">Etch-A-Sketch</h3>
-                                <h3 class="project-title general lang fr hidden">Etch-A-Sketch</h3>
-                                <h3 class="project-title general lang es hidden">Etch-A-Sketch</h3>
-                            </a>
-                            <!--Project description-->
-                            <p class="project-description lang en">Web Application allowing users to draw on a canvas</p>
-                            <p class="project-description lang fr hidden">Application Web permettant aux utilisateurs de dessiner sur une toile</p>
-                            <p class="project-description lang es hidden">Aplicación web que permite a los usuarios dibujar sobre un lienzo</p>
-                        </div>
-                    </div>
-                    <!--Rock, paper, scissors project card-->
-                    <div class="project-outer-card"> <!--This is for the animated border-->
-                        <div class="project-card">
-                            <!--Project image-->
-                            <img src="media/images/project4.png" class="project-img" alt="Rock, paper, scissors Project" width="500">
-                            <!--Project title-->
-                            <a href="https://aygurs.github.io/rock-paper-scissors/">
-                                <h3 class="project-title general lang en">Rock, Paper, Scissors</h3>
-                                <h3 class="project-title general lang fr hidden">Pierre, Papier, Ciseaux</h3>
-                                <h3 class="project-title general lang es hidden">Piedra, Papel, Tijera</h3>
-                            </a>
-                            <!--Project description-->
-                            <p class="project-description lang en">Classic game coded into web format using JavaScript</p>
-                            <p class="project-description lang fr hidden">Jeu classique codé sous forme Web à l'aide de JavaScript</p>
-                            <p class="project-description lang es hidden">Juego clásico codificado en formato web usando JavaScript</p>
-                        </div>
-                    </div>
-                    <!--Landing page project card-->
-                    <div class="project-outer-card"> <!--This is for the animated border-->
-                        <div class="project-card">
-                            <!--Project image-->
-                            <img src="media/images/project5.png" class="project-img" alt="Generic Landing Page Project" width="500">
-                            <!--Project title-->
-                            <a href="https://aygurs.github.io/odin-landing-page/">
-                                <h3 class="project-title general lang en">Landing Page</h3>
-                                <h3 class="project-title general lang fr hidden">Page d'accueil</h3>
-                                <h3 class="project-title general lang es hidden">Página de destino</h3>
-                            </a>
-                            <!--Project description-->
-                            <p class="project-description lang en">Generic landing page for a website</p>
-                            <p class="project-description lang fr hidden">Page d'accueil générique d'un site Web</p>
-                            <p class="project-description lang es hidden">Página de inicio genérica para un sitio web</p>
-                        </div>
-                    </div>
-                </section>
-                </div>
-            </section>
-            <!--CONTACT SECTION-->
-            <section id="main-contact-container">
-                <h2 class="section-title lang en" data-aos="fade-right">Contact</h2>
-                <h2 class="section-title lang fr hidden" data-aos="fade-right">Contactez-moi</h2>
-                <h2 class="section-title lang es hidden" data-aos="fade-right">Contáctame</h2>
-                <div id="contact-content-container" data-aos="fade-right" data-aos-offset="-80">
-                    <div id="contact-map">
-                        <!--Map-->
-                        <iframe id="map" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d19634.273670743678!2d-0.7782436967968117!3d52.038136454058105!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48764cf882238685%3A0x161a9df74cb97e14!2sMilton%20Keynes!5e0!3m2!1sen!2suk!4v1723664639765!5m2!1sen!2suk" width="600" height="350" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                    </div>
-                    <div id="contact-desc">
-                        <!--Description-->
-                        <p id="contact-email-container">
-                            <span class="lang en">I hope you enjoyed my portfolio! I'm currently based in Milton Keynes. If you're interested in working with me and would like to contact me or view my formal CV, you can send me an email from the button below. <br><br> Hope to hear from you soon!<br><br></span>
-                            <span class="lang fr hidden">J'espère que vous avez apprécié mon portfolio ! Je suis actuellement basé à Milton Keynes. Si vous êtes intéressé à travailler avec moi et souhaitez me contacter ou consulter mon CV officiel, vous pouvez m'envoyer un e-mail depuis le bouton ci-dessous. <br><br> J'espère avoir de vos nouvelles bientôt !<br><br></span>
-                            <span class="lang es hidden">¡Espero que hayas disfrutado de mi portafolio! Actualmente estoy ubicado en Milton Keynes. Si estás interesado en trabajar conmigo y deseas contactarme o ver mi CV formal, puedes enviarme un correo electrónico desde el botón de abajo. <br><br> ¡Espero saber de ti pronto!<br><br></span>
-                            <a class="light-bg-link" href="mailto:aydinagursoy@gmail.com">
-                                <span class="lang en">email me!</span>
-                                <span class="lang fr hidden">envoyez-moi un e-mail!</span>
-                                <span class="lang es hidden">envíame un correo electrónico!</span>
-                            </a>
-                        </p>
-                    </div>
-                </div>
-            </section>
-        </main>
-        <!--Footer-->
-        <footer>
-            <div id="footer-main-container" data-aos="fade-up" data-aos-offset="-80">
-                <!--To Top Button-->
-                <div id="footer-totop-button-container">
-                    <a href="#"><img src="media/images/to-top.png" id="to-top-img" alt="To top" width="50"></a>
-                </div>
-                <!--Social Links-->
-                <div id="footer-socials-container">
-                    <a href="https://www.linkedin.com/in/aydin-gursoy/"><img src="media/images/linkedin-logo-white.png" id="footer-linkedin-logo" class="footer-social-logo" alt="LinkedIn Logo" width="30"></a>
-                    <a href="https://github.com/aygurs"><img src="media/images/github-logo-white.png" id="footer-github-logo" class="footer-social-logo" alt="GitHub Logo" width="30"></a>
-                </div>
-                <!--Copyright Text-->
-                <div id="footer-copyright-container">
-                    <p class="lang en">All Rights Reserved © 2025 Aydin Gursoy</p>
-                    <p class="lang fr hidden">Tous droits réservés © 2025 Aydin Gursoy</p>
-                    <p class="lang es hidden">Reservados todos los derechos © 2025 Aydin Gursoy</p>
-                </div>
-            </div>
-        </footer>
-        <script type="module" src="./src/main.js"></script>
-    </body>
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0B1423" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <title>Aydin Gursoy | Software Engineer</title>
+
+    <meta
+      name="description"
+      content="Aydin Gursoy is a UK-based software engineer with experience at Zebra Technologies and SharkNinja. Explore his projects, technical experience and journal."
+    />
+
+    <link rel="canonical" href="https://aydev.site/" />
+
+    <!-- Social sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Aydin Gursoy | Software Engineer" />
+    <meta property="og:description" content="Curious by nature. Engineer by choice. Explore my experience, projects and journal." />
+    <meta property="og:url" content="https://aydev.site/" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content="aydev." />
+    <meta property="og:image" content="https://aydev.site/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Aydin Gursoy - Software Engineer" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": "https://aydev.site/",
+      "mainEntity": {
+        "@type": "Person",
+        "@id": "https://aydev.site/#person",
+        "name": "Aydin Gursoy",
+        "alternateName": "aydev",
+        "url": "https://aydev.site/",
+        "jobTitle": "Software Engineer",
+        "sameAs": [
+          "https://github.com/aygurs",
+          "https://www.linkedin.com/in/aydin-gursoy/",
+        ]
+      }
+    }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Privacy-friendly analytics (open source) -->
+    <script data-goatcounter="https://aydev.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+  </body>
 </html>
-<!--CITATIONS-->
-    <!--[1]-->
-    <!--M Sajnóg 'AOS', 2015 [Source code]. 
-    https://github.com/michalsnik/aos?tab=readme-ov-file -->
-
-    <!--[2]-->
-    <!--M Boldt 'typed.js', 2023 [Source code]. 
-    https://github.com/mattboldt/typed.js/?tab=readme-ov-file -->
-
-    <!--[3]-->
-    <!--V Kharlampidi 'Swiper JS', 2019 [Source code]. 
-    https://github.com/nolimits4web/swiper?tab=readme-ov-file -->
-
-    <!--[4]-->
-    <!--A Afridi 'jQuery.Marquee', 2017 [Source code]. 
-    https://github.com/aamirafridi/jQuery.Marquee/?tab=readme-ov-file -->
-
-    <!--[5]-->
-    <!--T Tarng 'Vanta.js', 2018 [Source code]. 
-    https://github.com/tengbao/vanta -->

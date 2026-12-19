@@ -1,0 +1,5 @@
+/* Keyboard navigation must never land on invisible content. */
+.reveal:focus-within > * {
+  opacity: 1 !important;
+  transform: none !important;
+}

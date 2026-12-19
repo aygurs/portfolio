@@ -1,0 +1,14 @@
+.quote {
+  min-height: 85svh;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 112px var(--gutter);
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 640px) {
+  .quote {
+    min-height: 75svh;
+    padding-block: 80px;
+  }
+}

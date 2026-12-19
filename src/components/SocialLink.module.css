@@ -1,0 +1,29 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  transition: color 180ms ease;
+}
+
+.link svg {
+  flex-shrink: 0;
+}
+
+.arrow {
+  transition: transform 250ms ease;
+}
+
+.link:is(:hover, :focus-visible) {
+  color: var(--blue);
+}
+
+.link:is(:hover, :focus-visible) .arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link:is(:hover, :focus-visible) .arrow {
+    transform: none;
+  }
+}

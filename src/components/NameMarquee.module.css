@@ -1,0 +1,46 @@
+.marquee {
+  position: absolute;
+  inset: 50% 0 auto;
+  transform: translateY(-50%);
+  z-index: 3;
+  pointer-events: none;
+}
+.track {
+  display: flex;
+  width: max-content;
+  animation: scroll 60s linear infinite;
+  will-change: transform;
+}
+.group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.28em;
+  padding-right: 0.28em;
+  white-space: nowrap;
+  font-size: clamp(104px, 20vw, 380px);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+.paused {
+  animation-play-state: paused;
+}
+@keyframes scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 768px) {
+  .group {
+    font-size: clamp(84px, 20vw, 140px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+    will-change: auto;
+  }
+}

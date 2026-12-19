@@ -1,0 +1,74 @@
+.background {
+  --spotlight-size: 240px;
+  --grid-size: 24px;
+  position: fixed;
+  inset: 0 var(--scroll-lock-gap, 0px) 0 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: var(--navy);
+}
+.ambient {
+  position: absolute;
+  inset: -4% -5%;
+  background:
+    radial-gradient(ellipse at 30% 45%, rgb(48 93 139 / 22%), transparent 60%),
+    radial-gradient(ellipse at 78% 65%, rgb(35 72 113 / 14%), transparent 50%);
+  animation: drift 24s ease-in-out infinite alternate paused;
+}
+.running .ambient {
+  animation-play-state: running;
+  will-change: transform;
+}
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgb(134 204 255 / 7%) 0.8px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+  background-position: center;
+}
+.spotlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--spotlight-size) * 2);
+  height: calc(var(--spotlight-size) * 2);
+  background-image:
+    radial-gradient(circle, rgb(134 204 255 / 44%) 0.9px, transparent 1.2px),
+    radial-gradient(circle, rgb(64 122 180 / 15%), transparent var(--spotlight-size));
+  background-size:
+    var(--grid-size) var(--grid-size),
+    100% 100%;
+  background-position:
+    var(--grid-x, 0px) var(--grid-y, 0px),
+    center;
+  mask-image: radial-gradient(circle var(--spotlight-size), black, transparent);
+  contain: paint;
+  opacity: 0;
+  transition: opacity 320ms ease;
+}
+.active .spotlight {
+  opacity: 1;
+  will-change: transform, opacity;
+}
+@keyframes drift {
+  from {
+    transform: translate3d(-3%, -2%, 0);
+  }
+  to {
+    transform: translate3d(4%, 3%, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ambient {
+    animation: none;
+  }
+  .spotlight {
+    display: none;
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .spotlight {
+    display: none;
+  }
+}

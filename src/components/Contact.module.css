@@ -1,0 +1,32 @@
+.section {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 112px var(--gutter) 144px;
+}
+.label {
+  color: var(--muted);
+  font-size: 14px;
+}
+.section h2 {
+  font-size: clamp(48px, 12vw, 164px);
+  line-height: 0.98;
+  letter-spacing: -0.06em;
+  font-weight: 400;
+  margin: 24px 0;
+}
+.description {
+  max-width: 560px;
+  font-size: 18px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.link {
+  gap: 32px;
+  margin-top: 32px;
+  padding: 16px 24px;
+}
+@media (max-width: 640px) {
+  .section {
+    padding-block: 80px;
+  }
+}
