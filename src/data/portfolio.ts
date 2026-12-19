@@ -74,7 +74,7 @@ export const projects = [
   {
     id: 'hatchmosphere',
     name: 'Hatchmosphere',
-    image: '/projects/hatchmosphere.png',
+    image: '/projects/hatchmosphere.webp',
     repository: 'https://github.com/aygurs/hatchmosphere',
     category: 'Embedded systems · IoT · Full-stack',
     description: 'A full-stack IoT application connecting real-world environmental sensor data with an interactive web experience.',
@@ -82,7 +82,7 @@ export const projects = [
   {
     id: 'the-card-table',
     name: 'The Card Table',
-    image: '/projects/the-card-table.png',
+    image: '/projects/the-card-table.webp',
     repository: 'https://github.com/aygurs/the-card-table',
     category: 'Full-stack · Backend · Database',
     description: 'A full-stack platform for discovering and organising trading card events, with authentication, API endpoints and database management.',

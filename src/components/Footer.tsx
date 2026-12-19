@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { contact } from '../data/contact';
 import SocialLink from './SocialLink';
-import VisitorCounter from './VisitorCounter';
 import styles from './Footer.module.css';
 
 const clockFormat = new Intl.DateTimeFormat('en-GB', {
@@ -87,7 +86,6 @@ export default function Footer() {
         <div className={styles.bottom}>
           <div className={styles.copyright}>
             <p>© {new Date().getFullYear()} Aydin Gursoy</p>
-            <VisitorCounter />
           </div>
           <a href="#home">Back to top ↑</a>
         </div>

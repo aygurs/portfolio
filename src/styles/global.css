@@ -15,7 +15,7 @@
 html:has(dialog[open]),
 html.lenis.lenis-stopped:has(dialog[open]) {
   overflow: hidden;
-  background-color: var(--navy);
+  background-color: var(--navy-light);
 }
 * {
   box-sizing: border-box;

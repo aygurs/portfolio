@@ -81,15 +81,6 @@
   flex-direction: column;
   gap: 8px;
 }
-.visitorCounter {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-variant-numeric: tabular-nums;
-}
-.visitorCounter svg {
-  color: var(--blue);
-}
 .signature {
   margin: 64px auto 0;
   padding-inline: 3vw;
