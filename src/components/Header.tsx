@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { gsap, motionQuery } from './animations/motion';
+import { gsap } from './animations/motion';
+import { useMotion } from './animations/MotionContext';
 import useMagnetic from './animations/useMagnetic';
+import usePerformanceHint from './animations/usePerformanceHint';
 import useSmoothScroll from './animations/useSmoothScroll';
 import { sections } from '../sections';
 import SocialLink from './SocialLink';
@@ -9,7 +11,9 @@ import styles from './Header.module.css';
 const navigation = [{ id: 'home', title: 'Home' }, ...sections];
 
 export default function Header() {
+  const { motionEnabled, toggleMotion } = useMotion();
   const [menuOpen, setMenuOpen] = useState(false);
+  const { showHint, dismissHint } = usePerformanceHint(menuOpen);
   const [active, setActive] = useState('home');
   const [scrolled, setScrolled] = useState(false);
   const menu = useRef<HTMLDialogElement>(null);
@@ -17,6 +21,7 @@ export default function Header() {
   const closing = useRef(false);
   const nextSection = useRef('');
   const menuButton = useMagnetic();
+  const motionButton = useMagnetic();
   const smoothScroll = useSmoothScroll();
 
   useEffect(() => {
@@ -54,8 +59,12 @@ export default function Header() {
     const dialog = menu.current;
     if (!menuOpen || !dialog) return;
 
-    const media = gsap.matchMedia();
-    media.add(motionQuery, () => {
+    if (!motionEnabled) {
+      if (closing.current) finishClose();
+      return;
+    }
+
+    const context = gsap.context(() => {
       const timeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
       timeline
         .fromTo(
@@ -94,13 +103,12 @@ export default function Header() {
       timeline.eventCallback('onReverseComplete', finishClose);
       animation.current = timeline;
 
-      return () => {
-        animation.current = null;
-        if (closing.current && !window.matchMedia(motionQuery).matches) finishClose();
-      };
     });
-    return () => media.revert();
-  }, [menuOpen]);
+    return () => {
+      animation.current = null;
+      context.revert();
+    };
+  }, [menuOpen, motionEnabled]);
 
   function openMenu() {
     const dialog = menu.current;
@@ -160,27 +168,79 @@ export default function Header() {
       >
         <img src="/logo.svg" alt="" width="72" height="28" />
       </a>
-      <button
-        ref={menuButton}
-        type="button"
-        className={`${styles.menuToggle} ${styles.openToggle} ${scrolled ? styles.scrolled : ''}`}
-        aria-label="Open navigation"
-        aria-haspopup="dialog"
-        aria-expanded={menuOpen}
-        aria-controls="site-menu"
-        onClick={openMenu}
-      >
-        <span className={styles.buttonVisual} data-magnetic>
-          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path
-              d="M4 9H20M4 15H20"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </svg>
-        </span>
-      </button>
+      <div className={styles.controls}>
+        <button
+          ref={motionButton}
+          type="button"
+          className={`${styles.menuToggle} ${styles.openToggle} ${styles.motionToggle} ${scrolled ? styles.scrolled : ''}`}
+          aria-label="Animations"
+          aria-pressed={motionEnabled}
+          title={motionEnabled ? 'Disable animations' : 'Enable animations'}
+          aria-describedby={showHint ? 'performance-hint' : undefined}
+          onClick={() => {
+            if (showHint) dismissHint();
+            toggleMotion();
+          }}
+        >
+          <span className={styles.buttonVisual} data-magnetic>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              {motionEnabled ? (
+                <path
+                  d="M13 2 4 14h7l-1 8 10-12h-7l1-8Z"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              ) : (
+                <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="m3 3 18 18M10.4 6.4 14 2l-1 8h7l-3.6 4.4M6.2 11.2 4 14h7l-1 8 4.4-5.3" />
+                </g>
+              )}
+            </svg>
+          </span>
+        </button>
+        <button
+          ref={menuButton}
+          type="button"
+          className={`${styles.menuToggle} ${styles.openToggle} ${scrolled ? styles.scrolled : ''}`}
+          aria-label="Open navigation"
+          aria-haspopup="dialog"
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
+          onClick={openMenu}
+        >
+          <span className={styles.buttonVisual} data-magnetic>
+            <svg width="42" height="42" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M4 9H20M4 15H20"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+            </svg>
+          </span>
+        </button>
+        {showHint && (
+          <div className={styles.performanceHint}>
+            <p id="performance-hint" role="status">
+              Hint: Disable animations for smoother scrolling.
+            </p>
+            <button
+              type="button"
+              aria-label="Dismiss performance hint"
+              onClick={() => {
+                motionButton.current?.focus();
+                dismissHint();
+              }}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+              </svg>
+            </button>
+          </div>
+        )}
+      </div>
       <dialog
         ref={menu}
         id="site-menu"

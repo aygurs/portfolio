@@ -126,13 +126,11 @@
   transform: translateY(0);
   transition-delay: 80ms;
 }
-@media (prefers-reduced-motion: reduce) {
-  .body {
-    transform: none;
-  }
-  .expanded .body {
-    transition-delay: 0ms;
-  }
+:global(html[data-motion='off']) .body {
+  transform: none;
+}
+:global(html[data-motion='off']) .expanded .body {
+  transition-delay: 0ms;
 }
 @media (max-width: 640px) {
   .section {

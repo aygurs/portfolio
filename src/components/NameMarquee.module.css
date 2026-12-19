@@ -38,9 +38,17 @@
     font-size: clamp(84px, 20vw, 140px);
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .track {
-    animation: none;
-    will-change: auto;
-  }
+:global(html[data-motion='off']) .track {
+  animation: none;
+  will-change: auto;
+  width: 100%;
+  justify-content: center;
+}
+:global(html[data-motion='off']) .group {
+  font-size: clamp(32px, 15vw, 260px);
+  padding-right: 0;
+}
+:global(html[data-motion='off']) .group:not(:first-child),
+:global(html[data-motion='off']) .group > span:not(:first-child) {
+  display: none;
 }

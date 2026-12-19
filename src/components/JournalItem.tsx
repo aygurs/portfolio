@@ -1,18 +1,16 @@
-import { useId, useLayoutEffect, useState } from 'react';
+import { useId, useState } from 'react';
 import type { JournalEntry } from '../data/journal';
-import { motionQuery, ScrollTrigger } from './animations/motion';
+import { ScrollTrigger } from './animations/motion';
+import { useMotion } from './animations/MotionContext';
 import useMagnetic from './animations/useMagnetic';
 import ArrowUpRight from './ArrowUpRight';
 import styles from './Journal.module.css';
 
 export default function JournalItem({ entry }: { entry: JournalEntry }) {
   const [expanded, setExpanded] = useState(false);
+  const { motionEnabled } = useMotion();
   const panelId = useId();
   const control = useMagnetic<HTMLSpanElement>();
-
-  useLayoutEffect(() => {
-    if (!window.matchMedia(motionQuery).matches) ScrollTrigger.refresh();
-  }, [expanded]);
 
   return (
     <article className={styles.entry}>
@@ -54,7 +52,7 @@ export default function JournalItem({ entry }: { entry: JournalEntry }) {
         inert={!expanded}
         aria-hidden={!expanded}
         onTransitionEnd={(event) => {
-          if (event.target === event.currentTarget) ScrollTrigger.refresh();
+          if (motionEnabled && event.target === event.currentTarget) ScrollTrigger.refresh();
         }}
       >
         <div className={styles.panelInner}>

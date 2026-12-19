@@ -1,13 +1,15 @@
 import { useEffect, useRef } from 'react';
 import { gsap, pointerQuery } from './motion';
+import { useMotion } from './MotionContext';
 
 export default function useMagnetic<T extends HTMLElement = HTMLButtonElement>() {
   const ref = useRef<T>(null);
+  const { motionEnabled } = useMotion();
 
   useEffect(() => {
     const button = ref.current;
     const visual = button?.querySelector('[data-magnetic]');
-    if (!button || !visual) return;
+    if (!button || !visual || !motionEnabled) return;
 
     const media = gsap.matchMedia();
     media.add(pointerQuery, () => {
@@ -37,7 +39,7 @@ export default function useMagnetic<T extends HTMLElement = HTMLButtonElement>()
     });
 
     return () => media.revert();
-  }, []);
+  }, [motionEnabled]);
 
   return ref;
 }

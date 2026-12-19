@@ -130,10 +130,8 @@
 .projectLink:is(:hover, :focus-visible) .projectArrow {
   transform: translate(3px, -3px);
 }
-@media (prefers-reduced-motion: reduce) {
-  .projectLink:is(:hover, :focus-visible) .projectArrow {
-    transform: none;
-  }
+:global(html[data-motion='off']) .projectLink:is(:hover, :focus-visible) .projectArrow {
+  transform: none;
 }
 @media (max-width: 480px) {
   .project {

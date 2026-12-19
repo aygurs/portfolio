@@ -11,6 +11,63 @@
   padding: 0 var(--gutter);
   pointer-events: none;
 }
+.controls {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.performanceHint {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 224px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 8px 8px 12px;
+  background: var(--navy-light);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  pointer-events: auto;
+  animation: hintFadeIn 180ms ease-out;
+}
+.performanceHint::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  right: 75px;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  background: var(--navy-light);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+}
+.performanceHint p {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.performanceHint button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  padding: 0;
+  color: var(--muted);
+  border: 0;
+  background: transparent;
+  border-radius: 4px;
+}
+.performanceHint button:hover {
+  color: var(--blue);
+}
+@keyframes hintFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 .brand,
 .menuToggle,
 .drawer {
@@ -63,6 +120,12 @@
 }
 .openToggle.scrolled .buttonVisual {
   background-color: var(--navy-light);
+}
+.motionToggle[aria-pressed="true"] {
+  color: var(--blue);
+}
+.motionToggle[aria-pressed="false"] {
+  color: var(--muted);
 }
 .menuToggle:hover {
   color: var(--blue);

@@ -1,16 +1,17 @@
 import { useEffect, useRef } from 'react';
 import styles from './SiteBackground.module.css';
+import { useMotion } from './animations/MotionContext';
 
 export default function SiteBackground() {
+  const { motionEnabled } = useMotion();
   const backgroundRef = useRef<HTMLDivElement>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const background = backgroundRef.current;
     const spotlight = spotlightRef.current;
-    if (!background || !spotlight) return;
+    if (!background || !spotlight || !motionEnabled) return;
 
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pointer = window.matchMedia('(hover: hover) and (pointer: fine)');
     const root = document.documentElement;
     let frame = 0;
@@ -61,8 +62,7 @@ export default function SiteBackground() {
     }
 
     function updatePlayback() {
-      running = !document.hidden && !motion.matches;
-      background!.classList.toggle(styles.running, running);
+      running = !document.hidden && pointer.matches;
       if (!running || !pointer.matches) reset();
     }
 
@@ -74,7 +74,6 @@ export default function SiteBackground() {
     root.addEventListener('pointerleave', reset);
     window.addEventListener('blur', reset);
     document.addEventListener('visibilitychange', updatePlayback);
-    motion.addEventListener('change', updatePlayback);
     pointer.addEventListener('change', updatePlayback);
 
     return () => {
@@ -84,10 +83,9 @@ export default function SiteBackground() {
       root.removeEventListener('pointerleave', reset);
       window.removeEventListener('blur', reset);
       document.removeEventListener('visibilitychange', updatePlayback);
-      motion.removeEventListener('change', updatePlayback);
       pointer.removeEventListener('change', updatePlayback);
     };
-  }, []);
+  }, [motionEnabled]);
 
   return (
     <div ref={backgroundRef} className={styles.background} aria-hidden="true">

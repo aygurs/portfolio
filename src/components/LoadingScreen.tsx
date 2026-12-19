@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, useState } from 'react';
-import { gsap, motionQuery } from './animations/motion';
+import { gsap } from './animations/motion';
+import { useMotion } from './animations/MotionContext';
 import styles from './LoadingScreen.module.css';
 
 const sessionKey = 'aydev-intro-seen';
@@ -13,8 +14,6 @@ const greetings = [
 ];
 
 function shouldShowIntro() {
-  if (!window.matchMedia(motionQuery).matches) return false;
-
   // Don't interrupt someone following a link to a specific section.
   if (window.location.hash && window.location.hash !== '#home') return false;
   if (window.scrollY > 0) return false;
@@ -28,7 +27,8 @@ function shouldShowIntro() {
 }
 
 export default function LoadingScreen() {
-  const [visible, setVisible] = useState(shouldShowIntro);
+  const { motionEnabled } = useMotion();
+  const [visible, setVisible] = useState(() => motionEnabled && shouldShowIntro());
   const overlay = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
@@ -36,7 +36,6 @@ export default function LoadingScreen() {
     if (!visible || !element) return;
 
     const words = element.querySelectorAll('[data-greeting]');
-    const motion = window.matchMedia(motionQuery);
     const timeline = gsap.timeline({ paused: true });
     let finished = false;
 
@@ -88,28 +87,21 @@ export default function LoadingScreen() {
     );
 
     // Let visitors skip the intro instead of locking their scrolling or focus.
-    function onMotionChange() {
-      if (!motion.matches) finish();
-    }
-
     const events = ['pointerdown', 'keydown', 'focusin', 'wheel', 'touchstart', 'scroll'];
     events.forEach((event) => window.addEventListener(event, finish, { passive: true }));
-    motion.addEventListener('change', onMotionChange);
-
-    if (motion.matches) timeline.play();
+    if (motionEnabled) timeline.play();
     else finish();
 
     return () => {
       timeline.kill();
       events.forEach((event) => window.removeEventListener(event, finish));
-      motion.removeEventListener('change', onMotionChange);
     };
-  }, [visible]);
+  }, [visible, motionEnabled]);
 
   if (!visible) return null;
 
   return (
-    <div ref={overlay} className={styles.overlay} aria-hidden="true">
+    <div ref={overlay} className={styles.overlay} data-intro-screen aria-hidden="true">
       <div className={styles.greetings}>
         {greetings.map((greeting) => (
           <span

@@ -1,13 +1,15 @@
 import { useEffect, useRef } from 'react';
 import Lenis from 'lenis';
-import { gsap, motionQuery, ScrollTrigger } from './motion';
+import { gsap, ScrollTrigger } from './motion';
 import 'lenis/dist/lenis.css';
+import { useMotion } from './MotionContext';
 
 export default function useSmoothScroll() {
   const scroll = useRef<Lenis | null>(null);
+  const { motionEnabled } = useMotion();
 
   useEffect(() => {
-    const motion = window.matchMedia(motionQuery);
+    if (!motionEnabled) return;
 
     function updateFrame(time: number) {
       scroll.current?.raf(time * 1000);
@@ -21,7 +23,6 @@ export default function useSmoothScroll() {
 
     function updateScrolling() {
       destroyScrolling();
-      if (!motion.matches) return;
 
       const lenis = new Lenis({
         autoRaf: false,
@@ -45,15 +46,13 @@ export default function useSmoothScroll() {
     }
 
     updateScrolling();
-    motion.addEventListener('change', updateScrolling);
     window.addEventListener('click', resetForAnchor);
 
     return () => {
-      motion.removeEventListener('change', updateScrolling);
       window.removeEventListener('click', resetForAnchor);
       destroyScrolling();
     };
-  }, []);
+  }, [motionEnabled]);
 
   return scroll;
 }

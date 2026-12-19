@@ -22,8 +22,6 @@
   transform: translate(2px, -2px);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .link:is(:hover, :focus-visible) .arrow {
-    transform: none;
-  }
+:global(html[data-motion='off']) .link:is(:hover, :focus-visible) .arrow {
+  transform: none;
 }

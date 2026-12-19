@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState } from 'react';
 import styles from './NameMarquee.module.css';
+import { useMotion } from './animations/MotionContext';
 
 export default function NameMarquee() {
+  const { motionEnabled } = useMotion();
   const [visible, setVisible] = useState(true);
   const track = useRef<HTMLDivElement>(null);
   const container = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const element = container.current;
-    if (!element) return;
+    if (!element || !motionEnabled) return;
 
     const observer = new IntersectionObserver(([entry]) => {
       setVisible(entry.isIntersecting);
@@ -16,9 +18,11 @@ export default function NameMarquee() {
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [motionEnabled]);
 
   useEffect(() => {
+    if (!motionEnabled) return;
+
     let lastScroll = window.scrollY;
     let direction = 1;
 
@@ -48,7 +52,7 @@ export default function NameMarquee() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [motionEnabled]);
 
   return (
     <div ref={container} className={styles.marquee}>

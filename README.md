@@ -61,7 +61,7 @@ I wanted to make sure the animations didn't come at the cost of performance, so 
 ## What's on the site?
 
 - A little welcome animation featuring greetings in different languages.
-- A scrolling name marquee, animated background and cursor spotlight.
+- A scrolling name marquee, subtle background and cursor spotlight.
 - A bit about me, my toolkit, work experience and personal projects.
 - A journal where I can share things I've learnt and what I've been up to.
 - A side menu with animated navigation, as well as a footer with my local time and an easy way to copy my email.
@@ -77,7 +77,7 @@ I wanted the site to be usable without a mouse and to work for people who prefer
 - Added a skip-to-content link, semantic HTML and clear labels for interactive elements.
 - Used a native dialog for the side menu, which helps manage keyboard focus and can be closed with the Escape key.
 - Made the journal entries and navigation keyboard accessible, with visible focus indicators.
-- Respected `prefers-reduced-motion` so visitors can use the site without the welcome animation or smooth scrolling.
+- Respected `prefers-reduced-motion` by default, with a lightning-bolt toggle so visitors can turn animations off or back on. The site remembers their choice.
 - Hid purely decorative graphics from assistive technology where appropriate.
 
 ### Performance
@@ -88,8 +88,9 @@ There are quite a few animations across the site, so keeping them lightweight wa
 - Used responsive portrait images with `srcSet` and `sizes` so devices don't have to download an unnecessarily large image.
 - Used lazy loading, asynchronous image decoding and explicit image dimensions to reduce unnecessary loading work and layout shifts.
 - Hosted Geist locally and used lightweight SVG technology icons.
-- Paused the scrolling name animation when it's offscreen and the background animation when the page is hidden.
+- Paused the scrolling name animation when it's offscreen, kept the ambient gradient static and stopped the spotlight updates when the page is hidden.
 - Used `requestAnimationFrame` and transform-based animations to keep the cursor spotlight lightweight.
+- Added a short, local frame-delivery check that suggests turning off animations when scrolling is consistently slow, without changing the visitor's preferences.
 - Kept touch scrolling native and reserved space for the scrollbar so the layout doesn't jump when opening the menu.
 
 ### Code organisation
@@ -97,7 +98,7 @@ There are quite a few animations across the site, so keeping them lightweight wa
 I tried to keep the code easy to follow and make it straightforward to add new content in the future.
 
 - Kept strict TypeScript enabled to catch type-related issues during development and builds.
-- Created reusable React components and custom hooks rather than repeating the same logic.
+- Created reusable React components and custom hooks rather than repeating the same logic. A shared motion context keeps the animation preference consistent across the site.
 - Used CSS Modules to keep component styles separate, with shared CSS variables for colours and spacing.
 - Kept the project, experience, toolkit, journal and contact data separate from the components that display it.
 - Cleaned up event listeners, timers, observers and animations when they're no longer needed.

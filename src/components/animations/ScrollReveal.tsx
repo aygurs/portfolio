@@ -1,16 +1,17 @@
 import { useLayoutEffect, useRef } from 'react';
-import { gsap, motionQuery } from './motion';
+import { gsap } from './motion';
+import { useMotion } from './MotionContext';
 import styles from './ScrollReveal.module.css';
 
 export default function ScrollReveal({ text }: { text: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
+  const { motionEnabled } = useMotion();
 
   useLayoutEffect(() => {
     const element = ref.current;
-    if (!element) return;
+    if (!element || !motionEnabled) return;
 
-    const media = gsap.matchMedia();
-    media.add(motionQuery, () => {
+    const context = gsap.context(() => {
       gsap.fromTo(
         element.children,
         { color: '#7890aa' },
@@ -29,8 +30,8 @@ export default function ScrollReveal({ text }: { text: string }) {
       );
     });
 
-    return () => media.revert();
-  }, [text]);
+    return () => context.revert();
+  }, [text, motionEnabled]);
 
   return (
     <p className={styles.text} ref={ref}>

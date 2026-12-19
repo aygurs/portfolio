@@ -39,8 +39,6 @@ html:has(.overlay:not([hidden])) {
   scrollbar-color: transparent transparent;
   background-color: var(--navy-light);
 }
-@media (prefers-reduced-motion: reduce) {
-  .overlay {
-    display: none;
-  }
+:global(html[data-motion='off']) .overlay {
+  display: none;
 }
