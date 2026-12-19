@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from './animations/motion';
 import { useMotion } from './animations/MotionContext';
 import useMagnetic from './animations/useMagnetic';
@@ -55,6 +55,28 @@ export default function Header() {
     };
   }, []);
 
+  const resumeScroll = useCallback(() => {
+    smoothScroll.current?.start();
+    document.documentElement.style.removeProperty('--scroll-lock-gap');
+    setMenuOpen(false);
+  }, [smoothScroll]);
+
+  const finishClose = useCallback(() => {
+    closing.current = false;
+    menu.current?.close();
+    resumeScroll();
+
+    // Navigation runs after the modal unlocks the page.
+    const hash = nextSection.current;
+    nextSection.current = '';
+    if (!hash) return;
+    if (window.location.hash === hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    } else {
+      window.location.hash = hash;
+    }
+  }, [resumeScroll]);
+
   useLayoutEffect(() => {
     const dialog = menu.current;
     if (!menuOpen || !dialog) return;
@@ -102,13 +124,12 @@ export default function Header() {
         );
       timeline.eventCallback('onReverseComplete', finishClose);
       animation.current = timeline;
-
     });
     return () => {
       animation.current = null;
       context.revert();
     };
-  }, [menuOpen, motionEnabled]);
+  }, [menuOpen, motionEnabled, finishClose]);
 
   function openMenu() {
     const dialog = menu.current;
@@ -124,28 +145,6 @@ export default function Header() {
       document.documentElement.style.setProperty('--scroll-lock-gap', `${gap}px`);
     }
     setMenuOpen(true);
-  }
-
-  function resumeScroll() {
-    smoothScroll.current?.start();
-    document.documentElement.style.removeProperty('--scroll-lock-gap');
-    setMenuOpen(false);
-  }
-
-  function finishClose() {
-    closing.current = false;
-    menu.current?.close();
-    resumeScroll();
-
-    // Navigation runs after the modal unlocks the page.
-    const hash = nextSection.current;
-    nextSection.current = '';
-    if (!hash) return;
-    if (window.location.hash === hash) {
-      document.getElementById(hash.slice(1))?.scrollIntoView();
-    } else {
-      window.location.hash = hash;
-    }
   }
 
   function closeMenu(hash = '') {

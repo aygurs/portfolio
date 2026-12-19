@@ -86,8 +86,8 @@ export default function PortfolioContent() {
                   className={styles.projectImage}
                   src={project.image}
                   alt=""
-                  width="1280"
-                  height="800"
+                  width={project.width}
+                  height={project.height}
                   loading="lazy"
                   decoding="async"
                 />

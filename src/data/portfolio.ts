@@ -53,8 +53,6 @@ export const skillGroups = [
   },
 ];
 
-// Keep the existing flat list available for the current toolkit component.
-export const skills = skillGroups.flatMap((group) => group.skills);
 export const jobs = [
   {
     name: 'SharkNinja',
@@ -67,7 +65,7 @@ export const jobs = [
     period: 'July 2025 - September 2026',
     role: 'Software Engineer Intern',
     description:
-      'React and TypeScript development for Zebra Nucleus, including backend API integration, reusable design system components and automated unit and end-to-end testing..',
+      'React and TypeScript development for Zebra Nucleus, including backend API integration, reusable design system components and automated unit and end-to-end testing.',
   },
 ];
 export const projects = [
@@ -75,6 +73,8 @@ export const projects = [
     id: 'hatchmosphere',
     name: 'Hatchmosphere',
     image: '/projects/hatchmosphere.webp',
+    width: 640,
+    height: 352,
     repository: 'https://github.com/aygurs/hatchmosphere',
     category: 'Embedded systems · IoT · Full-stack',
     description: 'A full-stack IoT application connecting real-world environmental sensor data with an interactive web experience.',
@@ -83,6 +83,8 @@ export const projects = [
     id: 'the-card-table',
     name: 'The Card Table',
     image: '/projects/the-card-table.webp',
+    width: 640,
+    height: 351,
     repository: 'https://github.com/aygurs/the-card-table',
     category: 'Full-stack · Backend · Database',
     description: 'A full-stack platform for discovering and organising trading card events, with authentication, API endpoints and database management.',

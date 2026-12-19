@@ -102,6 +102,7 @@ I tried to keep the code easy to follow and make it straightforward to add new c
 - Used CSS Modules to keep component styles separate, with shared CSS variables for colours and spacing.
 - Kept the project, experience, toolkit, journal and contact data separate from the components that display it.
 - Cleaned up event listeners, timers, observers and animations when they're no longer needed.
+- Added ESLint and Playwright regression tests for desktop and mobile layouts, navigation, journal entries and motion preferences.
 
 ### SEO and social sharing
 
@@ -138,6 +139,23 @@ Build and preview the production site:
 npm run build
 npm run preview
 ```
+
+## Code quality and testing
+
+Run ESLint to check the TypeScript, React hooks and test code:
+
+```bash
+npm run lint
+```
+
+Install the Playwright Chromium browser once, then run the regression tests:
+
+```bash
+npx playwright install chromium
+npm test
+```
+
+The tests build the site and start a local production preview automatically. They cover both desktop and mobile viewport sizes.
 
 ## Deployment
 
