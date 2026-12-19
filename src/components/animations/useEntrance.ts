@@ -22,8 +22,7 @@ export function useEntrance(stagger = 0) {
           scrollTrigger: {
             trigger: element,
             start: 'top 85%',
-            end: 'bottom top',
-            toggleActions: 'restart reset restart reset',
+            once: true,
           },
         },
       );

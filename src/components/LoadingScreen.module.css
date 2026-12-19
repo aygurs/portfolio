@@ -1,0 +1,46 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+  background: var(--navy-light);
+  border-radius: 0;
+  will-change: transform;
+}
+.overlay[hidden] {
+  display: none;
+}
+.greetings {
+  position: relative;
+  display: grid;
+  place-items: center;
+  font-size: clamp(40px, 8vw, 96px);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: -0.055em;
+}
+.word {
+  grid-area: 1 / 1;
+  opacity: 0;
+  white-space: nowrap;
+}
+.word:first-child {
+  opacity: 1;
+}
+.dot {
+  color: var(--blue);
+  font-family: 'Geist Variable', Arial, sans-serif;
+}
+html:has(.overlay:not([hidden])) {
+  scrollbar-color: transparent transparent;
+  background-color: var(--navy-light);
+}
+@media (prefers-reduced-motion: reduce) {
+  .overlay {
+    display: none;
+  }
+}
